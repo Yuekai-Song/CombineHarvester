@@ -425,8 +425,9 @@ class CombineHarvester {
 
   void ExtractShapes(std::string const& file, std::string const& rule,
                      std::string const& syst_rule);
-  void ExtractPdfs(CombineHarvester& target, std::string const& ws_name,
-                   std::string const& rule, std::string norm_rule = "");
+  void ExtractPdfs(CombineHarvester &target, std::string const &ws_name,
+                   std::string const &rule, std::string const &norm_rule = "",
+                   std::string const &syst_rule = "");
   void ExtractData(std::string const& ws_name, std::string const& rule);
 
   void AddWorkspace(RooWorkspace const& ws, bool can_rename = false);
