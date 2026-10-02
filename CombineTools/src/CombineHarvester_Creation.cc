@@ -193,7 +193,8 @@ void CombineHarvester::AddWorkspace(RooWorkspace const& ws,
 void CombineHarvester::ExtractPdfs(CombineHarvester& target,
                                    std::string const& ws_name,
                                    std::string const& rule,
-                                   std::string norm_rule) {
+                                   std::string const& norm_rule,
+                                   std::string const& syst_rule) {
   std::vector<HistMapping> mapping(1);
   mapping[0].process = "*";
   mapping[0].category = "*";
@@ -204,6 +205,20 @@ void CombineHarvester::ExtractPdfs(CombineHarvester& target,
   for (unsigned  i = 0; i < procs_.size(); ++i) {
     if (!procs_[i]->pdf()) {
       target.LoadShapes(procs_[i].get(), mapping);
+    }
+  }
+  if (syst_rule != "") {
+    mapping[0].sys_ws = wspaces_.at(ws_name);
+    mapping[0].syst_pattern = ws_name + ":" + syst_rule;
+  } else {
+    return;
+  }
+  for (unsigned  i = 0; i < systs_.size(); ++i) {
+    if (systs_[i]->type() != "shape" && systs_[i]->type() != "shapeN2" &&
+        systs_[i]->type() != "shapeU")
+      continue;
+    if (!systs_[i]->data_u() && !systs_[i]->data_d()) {
+      target.LoadShapes(systs_[i].get(), mapping);
     }
   }
 }
