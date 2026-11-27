@@ -23,6 +23,10 @@ namespace ch { class CombineHarvester; }
 namespace ch {
 RooArgSet ParametersByName(RooAbsReal const* pdf, RooArgSet const* dat_vars);
 
+// Observable `name` of a pdf: a direct server, or else any variable the pdf depends on (e.g. a RooMultiPdf, whose
+// direct servers are its component pdfs and the index category); nullptr if not found
+RooRealVar* FindObservable(RooAbsArg const* pdf, std::string const& name);
+
 // ---------------------------------------------------------------------------
 // Paramter extraction/manipulation
 // ---------------------------------------------------------------------------

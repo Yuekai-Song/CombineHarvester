@@ -15,6 +15,17 @@
 
 namespace ch {
 
+RooRealVar* FindObservable(RooAbsArg const* pdf, std::string const& name) {
+  if (!pdf) return nullptr;
+  RooAbsArg* arg = pdf->findServer(name.c_str());
+  if (!arg) {
+    // the set does not own its elements: the variables stay valid after it is deleted
+    std::unique_ptr<RooArgSet> vars(pdf->getVariables());
+    arg = vars->find(name.c_str());
+  }
+  return dynamic_cast<RooRealVar*>(arg);
+}
+
 RooArgSet ParametersByName(RooAbsReal const* pdf, RooArgSet const* dat_vars) {
   // Get all pdf parameters first
   // We are expected to manage the memory of the RooArgSet pointer we're given,

@@ -476,7 +476,7 @@ TH1F CombineHarvester::GetShapeInternal(ProcSystMap const& lookup,
         RooAbsData const* data_obj = FindMatchingData(procs_[i].get());
         std::string var_name = "CMS_th1x";
         if (data_obj) var_name = data_obj->get()->first()->GetName();
-        procs_[i]->set_observable((RooRealVar *)procs_[i]->pdf()->findServer(var_name.c_str()));
+        procs_[i]->set_observable(FindObservable(procs_[i]->pdf(), var_name));
       }
       TH1::AddDirectory(false);
       TH1F* tmp = (TH1F*)procs_[i]->observable()->createHistogram("");
@@ -606,10 +606,10 @@ TH2F CombineHarvester::Get2DShapeInternal(ProcSystMap const& lookup,
             }
           //delete temp_vars;
         }
-        if (procs_[i]->pdf()->findServer(var_name.c_str())) {
-            procs_[i]->set_observable((RooRealVar *)procs_[i]->pdf()->findServer(var_name.c_str()));
+        if (FindObservable(procs_[i]->pdf(), var_name)) {
+            procs_[i]->set_observable(FindObservable(procs_[i]->pdf(), var_name));
             if(twoD_flag){
-              procs_[i]->set_observable_y((RooRealVar *)procs_[i]->pdf()->findServer(var_name_y.c_str()));
+              procs_[i]->set_observable_y(FindObservable(procs_[i]->pdf(), var_name_y));
             }
         }
         else {

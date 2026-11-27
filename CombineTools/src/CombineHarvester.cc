@@ -498,11 +498,9 @@ void CombineHarvester::LoadShapes(Process* entry,
             delete temp_vars;
           }
           // if (data_obj) var_name = data_obj->get()->first()->GetName();
-          entry->set_observable(
-              (RooRealVar*)entry->pdf()->findServer(var_name.c_str()));
+          entry->set_observable(FindObservable(entry->pdf(), var_name));
           if(twoD_flag)
-            entry->set_observable_y(
-                (RooRealVar*)entry->pdf()->findServer(var_name_y.c_str()));
+            entry->set_observable_y(FindObservable(entry->pdf(), var_name_y));
         }
       }
       if (norm) {
